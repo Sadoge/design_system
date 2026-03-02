@@ -1,0 +1,105 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "design_system",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "design_system (profile mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "design_system (release mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        },
+        {
+            "name": "catalog",
+            "cwd": "apps/catalog",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "catalog (profile mode)",
+            "cwd": "apps/catalog",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "catalog (release mode)",
+            "cwd": "apps/catalog",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        },
+        {
+            "name": "ds_components",
+            "cwd": "packages/ds_components",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "ds_components (profile mode)",
+            "cwd": "packages/ds_components",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "ds_components (release mode)",
+            "cwd": "packages/ds_components",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        },
+        {
+            "name": "ds_foundation",
+            "cwd": "packages/ds_foundation",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "ds_foundation (profile mode)",
+            "cwd": "packages/ds_foundation",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "ds_foundation (release mode)",
+            "cwd": "packages/ds_foundation",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        },
+        {
+            "name": "ds_tokens",
+            "cwd": "packages/ds_tokens",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "ds_tokens (profile mode)",
+            "cwd": "packages/ds_tokens",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "ds_tokens (release mode)",
+            "cwd": "packages/ds_tokens",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        }
+    ]
+}

@@ -1,0 +1,23 @@
+name: design_system
+useRootAsPackage: true
+
+packages:
+  - packages/**
+  - apps/**
+
+scripts:
+  analyze:
+    description: Run static analysis for every Flutter package in the workspace.
+    run: melos exec --flutter -- flutter analyze
+  test:
+    description: Run the standard test suites for every package that contains tests.
+    run: melos exec --dir-exists=test -- flutter test
+  test:goldens:
+    description: Seed and refresh golden baselines for component goldens.
+    run: melos exec --scope=ds_components -- flutter test --update-goldens test/goldens
+  format:
+    description: Format the workspace.
+    run: dart format .
+  run:catalog:
+    description: Run the catalog through the root Flutter host app.
+    run: flutter run -t lib/main.dart

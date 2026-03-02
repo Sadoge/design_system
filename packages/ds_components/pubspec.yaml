@@ -1,0 +1,25 @@
+name: ds_components
+description: Production-grade design-system components built on tokens and foundation.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  ds_tokens:
+    path: ../ds_tokens
+  ds_foundation:
+    path: ../ds_foundation
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  golden_toolkit: ^0.15.0
+
+flutter:
+  uses-material-design: true

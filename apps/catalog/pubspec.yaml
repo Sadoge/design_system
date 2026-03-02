@@ -1,0 +1,26 @@
+name: catalog
+description: Storybook-style catalog for the design system component library.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  ds_tokens:
+    path: ../../packages/ds_tokens
+  ds_foundation:
+    path: ../../packages/ds_foundation
+  ds_components:
+    path: ../../packages/ds_components
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
