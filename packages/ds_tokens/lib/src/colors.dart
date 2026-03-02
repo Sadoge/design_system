@@ -34,61 +34,61 @@ class DsColors extends ThemeExtension<DsColors> {
 
   factory DsColors.light({bool highContrast = false}) {
     return DsColors(
-      primary: highContrast ? const Color(0xFF003B88) : const Color(0xFF1E5EFF),
+      primary: highContrast ? const Color(0xFF0F3DA8) : const Color(0xFF155EEF),
       onPrimary: Colors.white,
       primaryContainer:
-          highContrast ? const Color(0xFFDCE8FF) : const Color(0xFFE8F0FF),
-      onPrimaryContainer: const Color(0xFF0F1D40),
-      surface: Colors.white,
+          highContrast ? const Color(0xFFD7E5FF) : const Color(0xFFDFE9FF),
+      onPrimaryContainer: const Color(0xFF0C245C),
+      surface: highContrast ? const Color(0xFFF1F4FA) : const Color(0xFFF4F7FC),
       onSurface:
-          highContrast ? const Color(0xFF111318) : const Color(0xFF1B1D22),
+          highContrast ? const Color(0xFF101828) : const Color(0xFF172033),
       surfaceContainer:
-          highContrast ? const Color(0xFFF2F4F8) : const Color(0xFFF7F8FA),
-      border: highContrast ? const Color(0xFF3A4354) : const Color(0xFFD5DAE3),
-      focus: highContrast ? const Color(0xFF0A53FF) : const Color(0xFF4B7CFF),
-      danger: highContrast ? const Color(0xFF9D1212) : const Color(0xFFD92D20),
+          highContrast ? const Color(0xFFFFFFFF) : const Color(0xFFFCFDFE),
+      border: highContrast ? const Color(0xFF334155) : const Color(0xFFD4DDED),
+      focus: highContrast ? const Color(0xFF2155FF) : const Color(0xFF6A8BFF),
+      danger: highContrast ? const Color(0xFFA61B1B) : const Color(0xFFD93F3F),
       onDanger: Colors.white,
-      success: highContrast ? const Color(0xFF0C6B33) : const Color(0xFF168A4A),
+      success: highContrast ? const Color(0xFF0E6C47) : const Color(0xFF138A63),
       onSuccess: Colors.white,
     );
   }
 
   factory DsColors.dark({bool highContrast = false}) {
     return DsColors(
-      primary: highContrast ? const Color(0xFF9DBBFF) : const Color(0xFF87A7FF),
-      onPrimary: const Color(0xFF08204D),
+      primary: highContrast ? const Color(0xFFA8C2FF) : const Color(0xFF8BAEFF),
+      onPrimary: const Color(0xFF07193D),
       primaryContainer:
-          highContrast ? const Color(0xFF173777) : const Color(0xFF1F3B73),
-      onPrimaryContainer: const Color(0xFFE8F0FF),
-      surface: highContrast ? const Color(0xFF090A0D) : const Color(0xFF111318),
-      onSurface: const Color(0xFFF3F5F8),
+          highContrast ? const Color(0xFF1C3777) : const Color(0xFF172B57),
+      onPrimaryContainer: const Color(0xFFE7EEFF),
+      surface: highContrast ? const Color(0xFF09111F) : const Color(0xFF0B1220),
+      onSurface: const Color(0xFFE8EEFF),
       surfaceContainer:
-          highContrast ? const Color(0xFF171A20) : const Color(0xFF1A1D24),
-      border: highContrast ? const Color(0xFF96A0B4) : const Color(0xFF4C5568),
-      focus: const Color(0xFFB9CBFF),
-      danger: highContrast ? const Color(0xFFFF8A80) : const Color(0xFFFF6F61),
+          highContrast ? const Color(0xFF121A2D) : const Color(0xFF131C2E),
+      border: highContrast ? const Color(0xFF8FA0BF) : const Color(0xFF2B3752),
+      focus: const Color(0xFFB6C9FF),
+      danger: highContrast ? const Color(0xFFFF9C94) : const Color(0xFFFF7D73),
       onDanger: const Color(0xFF2B0A07),
-      success: highContrast ? const Color(0xFF6BE39C) : const Color(0xFF4BCB7C),
-      onSuccess: const Color(0xFF082E17),
+      success: highContrast ? const Color(0xFF74E4B0) : const Color(0xFF45D79B),
+      onSuccess: const Color(0xFF082416),
     );
   }
 
   factory DsColors.brand({bool highContrast = false}) {
     return DsColors(
-      primary: highContrast ? const Color(0xFF6F2C00) : const Color(0xFFB34700),
+      primary: highContrast ? const Color(0xFF7A2500) : const Color(0xFFBE4D0A),
       onPrimary: Colors.white,
       primaryContainer:
-          highContrast ? const Color(0xFFFFE6D7) : const Color(0xFFFFEFE5),
-      onPrimaryContainer: const Color(0xFF4C1B00),
-      surface: highContrast ? const Color(0xFFFFFAF5) : const Color(0xFFFFFCFA),
-      onSurface: const Color(0xFF2A221B),
+          highContrast ? const Color(0xFFFFE0CF) : const Color(0xFFFFE9DA),
+      onPrimaryContainer: const Color(0xFF5E1D00),
+      surface: highContrast ? const Color(0xFFFFF8F2) : const Color(0xFFFFFAF6),
+      onSurface: const Color(0xFF2E2119),
       surfaceContainer:
-          highContrast ? const Color(0xFFFFF1E5) : const Color(0xFFFFF5EC),
-      border: highContrast ? const Color(0xFF70533C) : const Color(0xFFE0C7B2),
-      focus: highContrast ? const Color(0xFF8A3D09) : const Color(0xFFC35B17),
-      danger: highContrast ? const Color(0xFF9D1212) : const Color(0xFFCF3227),
+          highContrast ? const Color(0xFFFFF0E4) : const Color(0xFFFFF3EA),
+      border: highContrast ? const Color(0xFF7D573E) : const Color(0xFFE5C8B2),
+      focus: highContrast ? const Color(0xFF8F3A00) : const Color(0xFFD56A21),
+      danger: highContrast ? const Color(0xFFA61B1B) : const Color(0xFFD33E32),
       onDanger: Colors.white,
-      success: highContrast ? const Color(0xFF125F3B) : const Color(0xFF18794E),
+      success: highContrast ? const Color(0xFF146142) : const Color(0xFF1A8A59),
       onSuccess: Colors.white,
     );
   }

@@ -1,0 +1,6 @@
+# melos_managed_dependency_overrides: ds_foundation,ds_tokens
+dependency_overrides:
+  ds_foundation:
+    path: ../ds_foundation
+  ds_tokens:
+    path: ../ds_tokens

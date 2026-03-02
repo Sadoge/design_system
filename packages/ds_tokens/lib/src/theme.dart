@@ -65,6 +65,67 @@ class DsTheme extends StatelessWidget {
       splashFactory: InkRipple.splashFactory,
       visualDensity: VisualDensity.standard,
       textTheme: typography.toTextTheme(colors.onSurface),
+      appBarTheme: AppBarTheme(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        foregroundColor: colors.onSurface,
+        titleTextStyle: typography.title.copyWith(color: colors.onSurface),
+      ),
+      dividerTheme: DividerThemeData(
+        color: colors.border.withOpacity(0.8),
+        thickness: 1,
+        space: 1,
+      ),
+      listTileTheme: ListTileThemeData(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radii.md),
+        ),
+        iconColor: colors.primary,
+        textColor: colors.onSurface,
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          padding: WidgetStateProperty.all(
+            EdgeInsets.symmetric(
+              horizontal: spacing.sm,
+              vertical: spacing.xs,
+            ),
+          ),
+          shape: WidgetStateProperty.all(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(radii.pill),
+            ),
+          ),
+          side: WidgetStateProperty.resolveWith((states) {
+            final selected = states.contains(WidgetState.selected);
+            return BorderSide(
+              color: selected ? colors.primary : colors.border,
+            );
+          }),
+          backgroundColor: WidgetStateProperty.resolveWith((states) {
+            final selected = states.contains(WidgetState.selected);
+            return selected ? colors.primaryContainer : colors.surfaceContainer;
+          }),
+          foregroundColor: WidgetStateProperty.resolveWith((states) {
+            final selected = states.contains(WidgetState.selected);
+            return selected ? colors.onPrimaryContainer : colors.onSurface;
+          }),
+        ),
+      ),
+      switchTheme: SwitchThemeData(
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return colors.primary.withOpacity(0.35);
+          }
+          return colors.border.withOpacity(0.6);
+        }),
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return colors.primary;
+          }
+          return colors.surfaceContainer;
+        }),
+      ),
       extensions: <ThemeExtension<dynamic>>[
         colors,
         spacing,

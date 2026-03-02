@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 
 import 'pages/button_page.dart';
 import 'pages/dialog_page.dart';
+import 'pages/feedback_page.dart';
 import 'pages/input_page.dart';
 import 'pages/list_item_page.dart';
+import 'pages/surfaces_page.dart';
 import 'pages/typography_page.dart';
 
 class CatalogShell extends StatefulWidget {
@@ -23,6 +25,8 @@ class _CatalogShellState extends State<CatalogShell> {
   late final List<_CatalogEntry> _pages = [
     const _CatalogEntry(title: 'Buttons', child: ButtonPage()),
     const _CatalogEntry(title: 'Inputs', child: InputPage()),
+    const _CatalogEntry(title: 'Surfaces', child: SurfacesPage()),
+    const _CatalogEntry(title: 'Feedback', child: FeedbackPage()),
     const _CatalogEntry(title: 'Dialogs', child: DialogPage()),
     const _CatalogEntry(title: 'List Items', child: ListItemPage()),
     const _CatalogEntry(title: 'Typography', child: TypographyPage()),
@@ -41,52 +45,39 @@ class _CatalogShellState extends State<CatalogShell> {
             builder: (context) {
               final isCompact = MediaQuery.of(context).size.width < 1000;
               final selectedPage = _pages[_selectedIndex];
-
-              return Scaffold(
-                backgroundColor: context.dsColors.surface,
-                appBar: AppBar(
-                  title: Text(selectedPage.title),
-                  backgroundColor: context.dsColors.surface,
-                  foregroundColor: context.dsColors.onSurface,
-                ),
-                drawer: isCompact
-                    ? Drawer(
-                        child: _NavigationPane(
-                          entries: _pages,
-                          selectedIndex: _selectedIndex,
-                          onSelected: (index) {
-                            setState(() => _selectedIndex = index);
-                            Navigator.of(context).pop();
+              final content = isCompact
+                  ? ListView(
+                      padding: EdgeInsets.all(context.dsSpacing.md),
+                      children: [
+                        _ControlsPane(
+                          themeVariant: _themeVariant,
+                          textScale: _textScale,
+                          highContrast: _highContrast,
+                          onThemeChanged: (value) {
+                            setState(() => _themeVariant = value);
+                          },
+                          onTextScaleChanged: (value) {
+                            setState(() => _textScale = value);
+                          },
+                          onHighContrastChanged: (value) {
+                            setState(() => _highContrast = value);
                           },
                         ),
-                      )
-                    : null,
-                body: isCompact
-                    ? ListView(
-                        padding: EdgeInsets.all(context.dsSpacing.md),
-                        children: [
-                          _ControlsPane(
-                            themeVariant: _themeVariant,
-                            textScale: _textScale,
-                            highContrast: _highContrast,
-                            onThemeChanged: (value) {
-                              setState(() => _themeVariant = value);
-                            },
-                            onTextScaleChanged: (value) {
-                              setState(() => _textScale = value);
-                            },
-                            onHighContrastChanged: (value) {
-                              setState(() => _highContrast = value);
-                            },
+                        SizedBox(height: context.dsSpacing.md),
+                        selectedPage.child,
+                      ],
+                    )
+                  : Row(
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.fromLTRB(
+                            context.dsSpacing.lg,
+                            context.dsSpacing.lg,
+                            context.dsSpacing.md,
+                            context.dsSpacing.lg,
                           ),
-                          SizedBox(height: context.dsSpacing.md),
-                          selectedPage.child,
-                        ],
-                      )
-                    : Row(
-                        children: [
-                          SizedBox(
-                            width: 240,
+                          child: SizedBox(
+                            width: 248,
                             child: _NavigationPane(
                               entries: _pages,
                               selectedIndex: _selectedIndex,
@@ -95,24 +86,29 @@ class _CatalogShellState extends State<CatalogShell> {
                               },
                             ),
                           ),
-                          VerticalDivider(
-                            width: 1,
-                            thickness: 1,
-                            color: context.dsColors.border,
-                          ),
-                          Expanded(
-                            child: SingleChildScrollView(
-                              padding: EdgeInsets.all(context.dsSpacing.lg),
+                        ),
+                        Expanded(
+                          child: SingleChildScrollView(
+                            padding: EdgeInsets.symmetric(
+                              vertical: context.dsSpacing.lg,
+                            ),
+                            child: Padding(
+                              padding: EdgeInsets.only(
+                                right: context.dsSpacing.md,
+                              ),
                               child: selectedPage.child,
                             ),
                           ),
-                          VerticalDivider(
-                            width: 1,
-                            thickness: 1,
-                            color: context.dsColors.border,
+                        ),
+                        Padding(
+                          padding: EdgeInsets.fromLTRB(
+                            context.dsSpacing.md,
+                            context.dsSpacing.lg,
+                            context.dsSpacing.lg,
+                            context.dsSpacing.lg,
                           ),
-                          SizedBox(
-                            width: 300,
+                          child: SizedBox(
+                            width: 312,
                             child: _ControlsPane(
                               themeVariant: _themeVariant,
                               textScale: _textScale,
@@ -128,8 +124,69 @@ class _CatalogShellState extends State<CatalogShell> {
                               },
                             ),
                           ),
-                        ],
+                        ),
+                      ],
+                    );
+
+              return Scaffold(
+                backgroundColor: Colors.transparent,
+                appBar: AppBar(
+                  title: Text(selectedPage.title),
+                  backgroundColor: Colors.transparent,
+                  foregroundColor: context.dsColors.onSurface,
+                  elevation: 0,
+                ),
+                drawer: isCompact
+                    ? Drawer(
+                        backgroundColor: Colors.transparent,
+                        child: _NavigationPane(
+                          entries: _pages,
+                          selectedIndex: _selectedIndex,
+                          onSelected: (index) {
+                            setState(() => _selectedIndex = index);
+                            Navigator.of(context).pop();
+                          },
+                        ),
+                      )
+                    : null,
+                body: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        context.dsColors.surface,
+                        Color.lerp(
+                              context.dsColors.surface,
+                              context.dsColors.primary,
+                              0.06,
+                            ) ??
+                            context.dsColors.surface,
+                      ],
+                    ),
+                  ),
+                  child: Stack(
+                    children: [
+                      Positioned(
+                        top: -80,
+                        right: -60,
+                        child: _AmbientOrb(
+                          size: 220,
+                          color: context.dsColors.primary.withOpacity(0.11),
+                        ),
                       ),
+                      Positioned(
+                        left: -40,
+                        bottom: 48,
+                        child: _AmbientOrb(
+                          size: 180,
+                          color: context.dsColors.success.withOpacity(0.08),
+                        ),
+                      ),
+                      SafeArea(child: content),
+                    ],
+                  ),
+                ),
               );
             },
           ),
@@ -170,18 +227,55 @@ class _NavigationPane extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ColoredBox(
-      color: context.dsColors.surfaceContainer,
-      child: SafeArea(
+    return SafeArea(
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              context.dsColors.surfaceContainer.withOpacity(0.94),
+              context.dsColors.surface.withOpacity(0.9),
+            ],
+          ),
+          borderRadius: BorderRadius.circular(context.dsRadii.lg),
+          border: Border.all(color: context.dsColors.border.withOpacity(0.9)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.06),
+              blurRadius: 28,
+              offset: const Offset(0, 18),
+            ),
+          ],
+        ),
         child: Padding(
           padding: EdgeInsets.all(context.dsSpacing.md),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Design System Catalog',
-                style: context.dsTypography.title.copyWith(
-                  color: context.dsColors.onSurface,
+              Container(
+                padding: EdgeInsets.all(context.dsSpacing.sm),
+                decoration: BoxDecoration(
+                  color: context.dsColors.primary.withOpacity(0.08),
+                  borderRadius: BorderRadius.circular(context.dsRadii.md),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Design System Catalog',
+                      style: context.dsTypography.title.copyWith(
+                        color: context.dsColors.onSurface,
+                      ),
+                    ),
+                    SizedBox(height: context.dsSpacing.xxs),
+                    Text(
+                      'Scalable primitives, polished surfaces.',
+                      style: context.dsTypography.label.copyWith(
+                        color: context.dsColors.onSurface.withOpacity(0.7),
+                      ),
+                    ),
+                  ],
                 ),
               ),
               SizedBox(height: context.dsSpacing.md),
@@ -201,6 +295,13 @@ class _NavigationPane extends StatelessWidget {
                         borderRadius: BorderRadius.circular(context.dsRadii.md),
                       ),
                       title: Text(entries[index].title),
+                      trailing: Icon(
+                        Icons.arrow_outward_rounded,
+                        size: 18,
+                        color: selected
+                            ? context.dsColors.onPrimaryContainer
+                            : context.dsColors.onSurface.withOpacity(0.5),
+                      ),
                       onTap: () => onSelected(index),
                     );
                   },
@@ -235,19 +336,62 @@ class _ControlsPane extends StatelessWidget {
   Widget build(BuildContext context) {
     final spacing = context.dsSpacing;
 
-    return ColoredBox(
-      color: context.dsColors.surfaceContainer,
-      child: SafeArea(
+    return SafeArea(
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              context.dsColors.surfaceContainer.withOpacity(0.94),
+              context.dsColors.surface.withOpacity(0.9),
+            ],
+          ),
+          borderRadius: BorderRadius.circular(context.dsRadii.lg),
+          border: Border.all(color: context.dsColors.border.withOpacity(0.9)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.06),
+              blurRadius: 28,
+              offset: const Offset(0, 18),
+            ),
+          ],
+        ),
         child: Padding(
           padding: EdgeInsets.all(spacing.md),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                'Controls',
-                style: context.dsTypography.title.copyWith(
-                  color: context.dsColors.onSurface,
+              Container(
+                padding: EdgeInsets.all(spacing.sm),
+                decoration: BoxDecoration(
+                  color: context.dsColors.primary.withOpacity(0.08),
+                  borderRadius: BorderRadius.circular(context.dsRadii.md),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 32,
+                      height: 32,
+                      decoration: BoxDecoration(
+                        color: context.dsColors.primary.withOpacity(0.12),
+                        borderRadius: BorderRadius.circular(context.dsRadii.sm),
+                      ),
+                      child: Icon(
+                        Icons.tune_rounded,
+                        size: 18,
+                        color: context.dsColors.primary,
+                      ),
+                    ),
+                    SizedBox(width: spacing.sm),
+                    Text(
+                      'Controls',
+                      style: context.dsTypography.title.copyWith(
+                        color: context.dsColors.onSurface,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               SizedBox(height: spacing.md),
@@ -303,6 +447,35 @@ class _ControlsPane extends StatelessWidget {
                 value: highContrast,
                 onChanged: onHighContrastChanged,
               ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AmbientOrb extends StatelessWidget {
+  const _AmbientOrb({
+    required this.size,
+    required this.color,
+  });
+
+  final double size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [
+              color,
+              color.withOpacity(0),
             ],
           ),
         ),

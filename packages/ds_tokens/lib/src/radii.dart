@@ -12,9 +12,9 @@ class DsRadii extends ThemeExtension<DsRadii> {
 
   const DsRadii.base()
       : none = 0,
-        sm = 8,
-        md = 12,
-        lg = 20,
+        sm = 10,
+        md = 18,
+        lg = 28,
         pill = 999;
 
   final double none;

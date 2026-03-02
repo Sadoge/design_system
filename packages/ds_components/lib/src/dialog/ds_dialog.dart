@@ -23,31 +23,96 @@ class DsDialog extends StatelessWidget {
       namesRoute: true,
       label: title ?? 'Dialog',
       child: Dialog(
-        backgroundColor: colors.surface,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
         insetPadding: EdgeInsets.all(spacing.lg),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(context.dsRadii.lg),
-          side: BorderSide(color: colors.border),
-        ),
-        child: Padding(
-          padding: EdgeInsets.all(spacing.lg),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (title != null) ...[
-                DsText(title!, variant: DsTextVariant.title),
-                DsGap.v(spacing.sm),
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Color.lerp(colors.surfaceContainer, Colors.white, 0.18) ??
+                    colors.surfaceContainer,
+                colors.surface,
               ],
-              body,
-              DsGap.v(spacing.lg),
-              Wrap(
-                spacing: spacing.sm,
-                runSpacing: spacing.sm,
-                alignment: WrapAlignment.end,
-                children: actions,
+            ),
+            borderRadius: BorderRadius.circular(context.dsRadii.lg),
+            border: Border.all(color: colors.border),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.16),
+                blurRadius: 40,
+                offset: const Offset(0, 20),
               ),
             ],
+          ),
+          child: Padding(
+            padding: EdgeInsets.all(spacing.lg),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  padding: EdgeInsets.all(spacing.sm),
+                  decoration: BoxDecoration(
+                    color: colors.primary.withOpacity(0.06),
+                    borderRadius: BorderRadius.circular(context.dsRadii.md),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          color: colors.primary,
+                          borderRadius:
+                              BorderRadius.circular(context.dsRadii.pill),
+                        ),
+                      ),
+                      SizedBox(width: spacing.xs),
+                      if (title != null)
+                        DsText(title!, variant: DsTextVariant.title)
+                      else
+                        DsText(
+                          'Dialog',
+                          variant: DsTextVariant.title,
+                        ),
+                    ],
+                  ),
+                ),
+                DsGap.v(spacing.md),
+                Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.all(spacing.md),
+                  decoration: BoxDecoration(
+                    color: colors.surface.withOpacity(0.7),
+                    borderRadius: BorderRadius.circular(context.dsRadii.md),
+                    border: Border.all(color: colors.border.withOpacity(0.6)),
+                  ),
+                  child: body,
+                ),
+                DsGap.v(spacing.lg),
+                Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.only(top: spacing.sm),
+                  decoration: BoxDecoration(
+                    border: Border(
+                      top: BorderSide(
+                        color: colors.border.withOpacity(0.5),
+                      ),
+                    ),
+                  ),
+                  child: Wrap(
+                    spacing: spacing.sm,
+                    runSpacing: spacing.sm,
+                    alignment: WrapAlignment.end,
+                    children: actions,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -65,6 +130,7 @@ Future<T?> showDsDialog<T>({
   return showDialog<T>(
     context: context,
     barrierDismissible: barrierDismissible,
+    barrierColor: Colors.black.withOpacity(0.5),
     builder: (context) {
       return DsDialog(
         title: title,
