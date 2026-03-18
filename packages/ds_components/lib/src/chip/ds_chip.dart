@@ -28,6 +28,24 @@ class DsChip extends StatelessWidget {
     final background = selected
         ? colors.primaryContainer
         : colors.surfaceContainer.withOpacity(enabled ? 0.9 : 0.55);
+    final fillGradient = selected
+        ? LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color.lerp(colors.primaryContainer, Colors.white, 0.16) ??
+                  colors.primaryContainer,
+              colors.primaryContainer,
+            ],
+          )
+        : LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color.lerp(background, Colors.white, 0.2) ?? background,
+              background,
+            ],
+          );
 
     return Semantics(
       button: true,
@@ -50,13 +68,22 @@ class DsChip extends StatelessWidget {
                 vertical: context.dsSpacing.xs,
               ),
               decoration: BoxDecoration(
-                color: background,
+                gradient: fillGradient,
                 borderRadius: BorderRadius.circular(context.dsRadii.pill),
                 border: Border.all(
                   color: selected
                       ? colors.primary.withOpacity(0.18)
                       : colors.border.withOpacity(0.8),
                 ),
+                boxShadow: selected
+                    ? [
+                        BoxShadow(
+                          color: colors.primary.withOpacity(0.12),
+                          blurRadius: 14,
+                          offset: const Offset(0, 6),
+                        ),
+                      ]
+                    : null,
               ),
               child: DefaultTextStyle(
                 style: context.dsTypography.label.copyWith(
@@ -67,12 +94,21 @@ class DsChip extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (icon != null) ...[
-                      IconTheme(
-                        data: IconThemeData(
-                          color: foreground,
-                          size: 16,
+                      Container(
+                        width: 22,
+                        height: 22,
+                        decoration: BoxDecoration(
+                          color: foreground.withOpacity(0.08),
+                          borderRadius:
+                              BorderRadius.circular(context.dsRadii.pill),
                         ),
-                        child: icon!,
+                        child: IconTheme(
+                          data: IconThemeData(
+                            color: foreground,
+                            size: 14,
+                          ),
+                          child: icon!,
+                        ),
                       ),
                       DsGap.h(context.dsSpacing.xs),
                     ],

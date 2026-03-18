@@ -32,11 +32,14 @@ Future<void> pumpDsGolden(
             data: MediaQuery.of(context).copyWith(
               textScaler: TextScaler.linear(textScale),
             ),
-            child: Scaffold(
-              backgroundColor: Theme.of(context).colorScheme.surface,
-              body: Padding(
-                padding: const EdgeInsets.all(24),
-                child: child,
+            child: TickerMode(
+              enabled: false,
+              child: Scaffold(
+                backgroundColor: Theme.of(context).colorScheme.surface,
+                body: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: child,
+                ),
               ),
             ),
           );

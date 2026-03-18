@@ -38,18 +38,19 @@ class DsListTile extends StatelessWidget {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                Color.lerp(colors.surfaceContainer, Colors.white, 0.16) ??
+                Color.lerp(colors.surfaceContainer, Colors.white, 0.22) ??
                     colors.surfaceContainer,
-                colors.surface.withOpacity(0.92),
+                Color.lerp(colors.surface, colors.primary, 0.035) ??
+                    colors.surface,
               ],
             ),
             borderRadius: radius,
             border: Border.all(color: colors.border.withOpacity(0.9)),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.03),
-                blurRadius: 14,
-                offset: const Offset(0, 6),
+                color: colors.primary.withOpacity(0.06),
+                blurRadius: 18,
+                offset: const Offset(0, 8),
               ),
             ],
           ),
@@ -64,7 +65,7 @@ class DsListTile extends StatelessWidget {
                   width: 4,
                   height: dense ? 30 : 40,
                   decoration: BoxDecoration(
-                    color: colors.primary.withOpacity(0.7),
+                    color: colors.primary.withOpacity(0.75),
                     borderRadius: BorderRadius.circular(context.dsRadii.pill),
                   ),
                 ),
@@ -74,7 +75,14 @@ class DsListTile extends StatelessWidget {
                     width: dense ? 34 : 40,
                     height: dense ? 34 : 40,
                     decoration: BoxDecoration(
-                      color: colors.primary.withOpacity(0.1),
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          colors.primary.withOpacity(0.18),
+                          colors.primary.withOpacity(0.08),
+                        ],
+                      ),
                       borderRadius: BorderRadius.circular(context.dsRadii.sm),
                     ),
                     child: IconTheme(

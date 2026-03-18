@@ -32,9 +32,24 @@ class DsBadge extends StatelessWidget {
           vertical: context.dsSpacing.xxs,
         ),
         decoration: BoxDecoration(
-          color: palette.background,
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color.lerp(palette.background, Colors.white, 0.16) ??
+                  palette.background,
+              palette.background,
+            ],
+          ),
           borderRadius: BorderRadius.circular(context.dsRadii.pill),
           border: Border.all(color: palette.border),
+          boxShadow: [
+            BoxShadow(
+              color: palette.foreground.withOpacity(0.08),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: DefaultTextStyle(
           style: context.dsTypography.label.copyWith(
@@ -77,29 +92,29 @@ class DsBadge extends StatelessWidget {
     final warningBase = Color.lerp(colors.primary, colors.danger, 0.45)!;
     return switch (tone) {
       DsBadgeTone.neutral => _BadgePalette(
-          background: colors.onSurface.withOpacity(0.06),
+          background: colors.onSurface.withOpacity(0.05),
           foreground: colors.onSurface.withOpacity(0.8),
           border: colors.border.withOpacity(0.85),
         ),
       DsBadgeTone.info => _BadgePalette(
-          background: colors.primary.withOpacity(0.1),
+          background: colors.primary.withOpacity(0.14),
           foreground: colors.primary,
-          border: colors.primary.withOpacity(0.18),
+          border: colors.primary.withOpacity(0.22),
         ),
       DsBadgeTone.success => _BadgePalette(
-          background: colors.success.withOpacity(0.12),
+          background: colors.success.withOpacity(0.14),
           foreground: colors.success,
-          border: colors.success.withOpacity(0.2),
+          border: colors.success.withOpacity(0.22),
         ),
       DsBadgeTone.warning => _BadgePalette(
-          background: warningBase.withOpacity(0.12),
+          background: warningBase.withOpacity(0.14),
           foreground: warningBase,
-          border: warningBase.withOpacity(0.2),
+          border: warningBase.withOpacity(0.22),
         ),
       DsBadgeTone.danger => _BadgePalette(
-          background: colors.danger.withOpacity(0.12),
+          background: colors.danger.withOpacity(0.14),
           foreground: colors.danger,
-          border: colors.danger.withOpacity(0.2),
+          border: colors.danger.withOpacity(0.22),
         ),
     };
   }

@@ -41,18 +41,10 @@ class DsButton extends StatelessWidget {
     );
     final radius = BorderRadius.circular(context.dsRadii.pill);
     final child = _buildChild(context, tokens.foreground, tokens.iconSize);
-    final gradient =
-        useEnabledStyling ? _backgroundGradient(context, variant) : null;
-    final highlightColor = Colors.white.withOpacity(
-      useEnabledStyling
-          ? switch (variant) {
-              DsButtonVariant.filled => 0.2,
-              DsButtonVariant.tonal => 0.22,
-              DsButtonVariant.outline => 0.12,
-              DsButtonVariant.ghost => 0.08,
-            }
-          : 0.06,
-    );
+    final background = useEnabledStyling ? _backgroundGradient(context) : null;
+    final backgroundColor =
+        _backgroundColor(context, tokens, useEnabledStyling);
+    final borderColor = _borderColor(context, tokens, useEnabledStyling);
 
     final button = Semantics(
       button: true,
@@ -80,40 +72,13 @@ class DsButton extends StatelessWidget {
                       EdgeInsets.symmetric(vertical: context.dsSpacing.xs),
                     ),
               decoration: BoxDecoration(
-                gradient: gradient,
-                color: gradient == null ? tokens.background : null,
+                gradient: background,
+                color: background == null ? backgroundColor : null,
                 borderRadius: radius,
-                border: tokens.hasBorder
-                    ? Border.all(color: tokens.borderColor, width: 1)
-                    : null,
-                boxShadow: _shadows(
-                  context,
-                  variant: variant,
-                  enabled: useEnabledStyling,
-                ),
+                border: Border.all(color: borderColor),
+                boxShadow: _shadows(context, useEnabledStyling),
               ),
-              child: ClipRRect(
-                borderRadius: radius,
-                child: Stack(
-                  children: [
-                    Positioned.fill(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.center,
-                            colors: [
-                              highlightColor,
-                              Colors.transparent,
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    Center(child: child),
-                  ],
-                ),
-              ),
+              child: Center(child: child),
             ),
           ),
         ),
@@ -142,7 +107,7 @@ class DsButton extends StatelessWidget {
     final text = DefaultTextStyle(
       style: context.dsTypography.button.copyWith(
         color: foreground,
-        letterSpacing: 0.15,
+        letterSpacing: 0.2,
       ),
       child: Text(
         visibleLabel,
@@ -161,7 +126,7 @@ class DsButton extends StatelessWidget {
                 if (icon != null)
                   _ButtonIconBadge(
                     color: foreground.withOpacity(
-                      variant == DsButtonVariant.filled ? 0.18 : 0.12,
+                      variant == DsButtonVariant.filled ? 0.2 : 0.12,
                     ),
                     iconSize: iconSize,
                     child: icon!,
@@ -174,48 +139,73 @@ class DsButton extends StatelessWidget {
     );
   }
 
-  LinearGradient? _backgroundGradient(
-    BuildContext context,
-    DsButtonVariant variant,
-  ) {
+  Gradient? _backgroundGradient(BuildContext context) {
     final colors = context.dsColors;
-
     return switch (variant) {
       DsButtonVariant.filled => LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Color.lerp(colors.primary, Colors.white, 0.08) ?? colors.primary,
-            colors.primary,
+            Color.lerp(colors.primary, Colors.white, 0.12) ?? colors.primary,
+            Color.lerp(colors.primary, Colors.black, 0.06) ?? colors.primary,
           ],
         ),
       DsButtonVariant.tonal => LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Color.lerp(colors.primaryContainer, Colors.white, 0.22) ??
+            Color.lerp(colors.primaryContainer, Colors.white, 0.08) ??
                 colors.primaryContainer,
-            colors.primaryContainer,
+            Color.lerp(colors.primaryContainer, colors.primary, 0.04) ??
+                colors.primaryContainer,
           ],
         ),
-      DsButtonVariant.outline => LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            colors.surfaceContainer.withOpacity(0.96),
-            colors.surface.withOpacity(0.9),
-          ],
-        ),
+      DsButtonVariant.outline => null,
       DsButtonVariant.ghost => null,
     };
   }
 
-  List<BoxShadow>? _shadows(
-    BuildContext context, {
-    required DsButtonVariant variant,
-    required bool enabled,
-  }) {
-    if (!enabled || variant == DsButtonVariant.ghost) {
+  Color _backgroundColor(
+    BuildContext context,
+    DsButtonTokens tokens,
+    bool enabled,
+  ) {
+    if (!enabled) {
+      return tokens.background;
+    }
+
+    return switch (variant) {
+      DsButtonVariant.filled => tokens.background,
+      DsButtonVariant.tonal => tokens.background,
+      DsButtonVariant.outline => Color.alphaBlend(
+          context.dsColors.primary.withOpacity(0.018),
+          context.dsColors.surface,
+        ),
+      DsButtonVariant.ghost => context.dsColors.primary.withOpacity(0.06),
+    };
+  }
+
+  Color _borderColor(
+    BuildContext context,
+    DsButtonTokens tokens,
+    bool enabled,
+  ) {
+    if (!enabled) {
+      return tokens.hasBorder
+          ? tokens.borderColor
+          : context.dsColors.onSurface.withOpacity(0.06);
+    }
+
+    return switch (variant) {
+      DsButtonVariant.filled => Colors.white.withOpacity(0.08),
+      DsButtonVariant.tonal => context.dsColors.primary.withOpacity(0.08),
+      DsButtonVariant.outline => context.dsColors.border.withOpacity(0.9),
+      DsButtonVariant.ghost => context.dsColors.primary.withOpacity(0.12),
+    };
+  }
+
+  List<BoxShadow>? _shadows(BuildContext context, bool enabled) {
+    if (!enabled) {
       return null;
     }
 
@@ -223,14 +213,16 @@ class DsButton extends StatelessWidget {
       DsButtonVariant.filled => context.dsColors.primary.withOpacity(0.22),
       DsButtonVariant.tonal => context.dsColors.primary.withOpacity(0.12),
       DsButtonVariant.outline => Colors.black.withOpacity(0.04),
-      DsButtonVariant.ghost => Colors.transparent,
+      DsButtonVariant.ghost => context.dsColors.primary.withOpacity(0.05),
     };
 
     return [
       BoxShadow(
         color: shadowColor,
-        blurRadius: variant == DsButtonVariant.outline ? 10 : 18,
-        offset: const Offset(0, 8),
+        blurRadius: variant == DsButtonVariant.filled ? 18 : 10,
+        offset: variant == DsButtonVariant.filled
+            ? const Offset(0, 8)
+            : const Offset(0, 4),
       ),
     ];
   }
@@ -254,7 +246,10 @@ class _ButtonIconBadge extends StatelessWidget {
       height: iconSize + 12,
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(context.dsRadii.pill),
+        borderRadius: BorderRadius.circular(context.dsRadii.md),
+        border: Border.all(
+          color: color.withOpacity(0.35),
+        ),
       ),
       child: Center(child: child),
     );

@@ -34,9 +34,24 @@ class DsBanner extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(context.dsSpacing.md),
         decoration: BoxDecoration(
-          color: palette.background,
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color.lerp(palette.background, Colors.white, 0.12) ??
+                  palette.background,
+              palette.background,
+            ],
+          ),
           borderRadius: BorderRadius.circular(context.dsRadii.md),
           border: Border.all(color: palette.border),
+          boxShadow: [
+            BoxShadow(
+              color: palette.foreground.withOpacity(0.08),
+              blurRadius: 16,
+              offset: const Offset(0, 8),
+            ),
+          ],
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -50,10 +65,18 @@ class DsBanner extends StatelessWidget {
               ),
             ),
             DsGap.h(context.dsSpacing.sm),
-            Icon(
-              _iconForTone(),
-              size: 20,
-              color: palette.foreground,
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: palette.foreground.withOpacity(0.12),
+                borderRadius: BorderRadius.circular(context.dsRadii.pill),
+              ),
+              child: Icon(
+                _iconForTone(),
+                size: 18,
+                color: palette.foreground,
+              ),
             ),
             DsGap.h(context.dsSpacing.sm),
             Expanded(
@@ -64,6 +87,7 @@ class DsBanner extends StatelessWidget {
                     title,
                     variant: DsTextVariant.label,
                     color: palette.foreground,
+                    style: const TextStyle(letterSpacing: 0.3),
                   ),
                   DsGap.v(context.dsSpacing.xxs),
                   DsText(
@@ -93,24 +117,24 @@ class DsBanner extends StatelessWidget {
     final warningBase = Color.lerp(colors.primary, colors.danger, 0.45)!;
     return switch (tone) {
       DsBannerTone.info => _BannerPalette(
-          background: colors.primary.withOpacity(0.08),
+          background: colors.primary.withOpacity(0.12),
           foreground: colors.primary,
-          border: colors.primary.withOpacity(0.16),
+          border: colors.primary.withOpacity(0.22),
         ),
       DsBannerTone.success => _BannerPalette(
-          background: colors.success.withOpacity(0.1),
+          background: colors.success.withOpacity(0.12),
           foreground: colors.success,
-          border: colors.success.withOpacity(0.18),
+          border: colors.success.withOpacity(0.22),
         ),
       DsBannerTone.warning => _BannerPalette(
-          background: warningBase.withOpacity(0.1),
+          background: warningBase.withOpacity(0.12),
           foreground: warningBase,
-          border: warningBase.withOpacity(0.18),
+          border: warningBase.withOpacity(0.22),
         ),
       DsBannerTone.danger => _BannerPalette(
-          background: colors.danger.withOpacity(0.1),
+          background: colors.danger.withOpacity(0.12),
           foreground: colors.danger,
-          border: colors.danger.withOpacity(0.18),
+          border: colors.danger.withOpacity(0.22),
         ),
     };
   }

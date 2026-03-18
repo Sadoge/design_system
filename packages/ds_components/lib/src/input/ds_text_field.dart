@@ -138,12 +138,15 @@ class _DsTextFieldState extends State<DsTextField> {
       end: Alignment.bottomRight,
       colors: [
         widget.enabled
-            ? Color.lerp(colors.surfaceContainer, Colors.white, 0.35) ??
+            ? Color.lerp(colors.surfaceContainer, Colors.white, 0.6) ??
                 colors.surfaceContainer
             : colors.surfaceContainer.withOpacity(0.82),
         widget.enabled
-            ? Color.lerp(colors.surface, colors.primary,
-                    _isFocused ? 0.035 : 0.02) ??
+            ? Color.lerp(
+                  colors.surface,
+                  colors.primary,
+                  _isFocused ? 0.08 : 0.04,
+                ) ??
                 colors.surface
             : colors.surface.withOpacity(0.9),
       ],
@@ -171,14 +174,17 @@ class _DsTextFieldState extends State<DsTextField> {
               ),
               decoration: BoxDecoration(
                 color: (_isFocused ? colors.primary : colors.onSurface)
-                    .withOpacity(_isFocused ? 0.08 : 0.05),
+                    .withOpacity(_isFocused ? 0.1 : 0.05),
                 borderRadius: BorderRadius.circular(context.dsRadii.pill),
               ),
               child: DsText(
                 label,
                 variant: DsTextVariant.label,
                 color: _isFocused ? colors.primary : colors.onSurface,
-                style: const TextStyle(letterSpacing: 0.35),
+                style: const TextStyle(
+                  letterSpacing: 0.45,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
             DsGap.v(spacing.xs),
@@ -195,12 +201,10 @@ class _DsTextFieldState extends State<DsTextField> {
               ),
               boxShadow: [
                 BoxShadow(
-                  color:
-                      (_isFocused ? colors.primary : Colors.black).withOpacity(
-                    _isFocused ? 0.14 : 0.04,
-                  ),
-                  blurRadius: _isFocused ? 22 : 14,
-                  offset: const Offset(0, 8),
+                  color: (_isFocused ? colors.primary : Colors.black)
+                      .withOpacity(_isFocused ? 0.18 : 0.06),
+                  blurRadius: _isFocused ? 28 : 18,
+                  offset: const Offset(0, 10),
                 ),
               ],
             ),
@@ -212,7 +216,7 @@ class _DsTextFieldState extends State<DsTextField> {
               children: [
                 if (widget.leading != null) ...[
                   _AdornmentBubble(
-                    color: colors.primary.withOpacity(0.1),
+                    color: colors.primary.withOpacity(0.12),
                     child: IconTheme(
                       data: IconThemeData(
                         color: colors.primary,
@@ -262,7 +266,7 @@ class _DsTextFieldState extends State<DsTextField> {
                   DsGap.h(spacing.sm),
                   _AdornmentBubble(
                     color: (hasError ? colors.danger : colors.onSurface)
-                        .withOpacity(0.08),
+                        .withOpacity(0.1),
                     child: IconTheme(
                       data: IconThemeData(
                         color: hasError ? colors.danger : colors.onSurface,
@@ -287,7 +291,7 @@ class _DsTextFieldState extends State<DsTextField> {
                       ? Semantics(
                           liveRegion: true,
                           child: _InfoBadge(
-                            background: colors.danger.withOpacity(0.08),
+                            background: colors.danger.withOpacity(0.1),
                             foreground: colors.danger,
                             child: DsText(
                               widget.errorText!,
@@ -310,7 +314,7 @@ class _DsTextFieldState extends State<DsTextField> {
                 ),
                 if (widget.showCounter && widget.maxLength != null)
                   _InfoBadge(
-                    background: colors.primary.withOpacity(0.06),
+                    background: colors.primary.withOpacity(0.08),
                     foreground: colors.onSurface.withOpacity(0.72),
                     child: DsText(
                       '${_controller.text.length}/${widget.maxLength}',
@@ -342,7 +346,14 @@ class _AdornmentBubble extends StatelessWidget {
       width: 32,
       height: 32,
       decoration: BoxDecoration(
-        color: color,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            color.withOpacity(0.95),
+            color.withOpacity(0.68),
+          ],
+        ),
         borderRadius: BorderRadius.circular(context.dsRadii.sm),
       ),
       child: Center(child: child),
@@ -369,7 +380,14 @@ class _InfoBadge extends StatelessWidget {
         vertical: context.dsSpacing.xxs,
       ),
       decoration: BoxDecoration(
-        color: background,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color.lerp(background, Colors.white, 0.18) ?? background,
+            background,
+          ],
+        ),
         borderRadius: BorderRadius.circular(context.dsRadii.pill),
       ),
       child: DefaultTextStyle.merge(

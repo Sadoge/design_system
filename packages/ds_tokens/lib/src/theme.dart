@@ -126,6 +126,13 @@ class DsTheme extends StatelessWidget {
           return colors.surfaceContainer;
         }),
       ),
+      sliderTheme: SliderThemeData(
+        activeTrackColor: colors.primary,
+        inactiveTrackColor: colors.border.withOpacity(0.55),
+        thumbColor: colors.primary,
+        overlayColor: colors.primary.withOpacity(0.12),
+        trackHeight: 4,
+      ),
       extensions: <ThemeExtension<dynamic>>[
         colors,
         spacing,

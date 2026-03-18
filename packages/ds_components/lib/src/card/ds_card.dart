@@ -34,24 +34,43 @@ class DsCard extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Color.lerp(colors.surfaceContainer, Colors.white, 0.16) ??
+              Color.lerp(colors.surfaceContainer, Colors.white, 0.24) ??
                   colors.surfaceContainer,
-              colors.surface.withOpacity(0.95),
+              Color.lerp(colors.surface, colors.primary, 0.04) ??
+                  colors.surface,
             ],
           ),
           borderRadius: BorderRadius.circular(context.dsRadii.md),
           border: Border.all(color: colors.border.withOpacity(0.9)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.04),
-              blurRadius: 18,
-              offset: const Offset(0, 8),
+              color: colors.primary.withOpacity(0.06),
+              blurRadius: 24,
+              offset: const Offset(0, 12),
             ),
           ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Container(
+              width: 56,
+              height: 4,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    colors.primary,
+                    colors.success,
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(context.dsRadii.pill),
+              ),
+            ),
+            if (title != null ||
+                subtitle != null ||
+                leading != null ||
+                trailing != null)
+              DsGap.v(spacing.md),
             if (title != null ||
                 subtitle != null ||
                 leading != null ||
